@@ -1,176 +1,172 @@
-# 🌌 Cosmic Deck
-### Macro Pad híbrido de productividad — de Arduino a hardware profesional
-
-![Status](https://img.shields.io/badge/Status-BETA-blueviolet)
-![Edition](https://img.shields.io/badge/Edition-Community-orange)
-![Platform](https://img.shields.io/badge/Platform-Windows-blue)
-
-<!-- IMAGEN PRINCIPAL / HERO -->
-<!-- Reemplaza el archivo por una imagen real del proyecto -->
-<!--
 <p align="center">
-  <img src="assets/images/hero/cosmic-deck-hero.png" width="700">
-</p>-->
-
-**Cosmic Deck** es un proyecto de productividad que busca unir dos mundos que hoy están rotos:
-
-- Dispositivos cerrados con software potente pero hardware dependiente  
-- Hardware libre que funciona en cualquier PC, pero sin integración real  
-
-La **Community Edition (BETA)** convierte un **Arduino común** en un macro pad funcional y configurable, mientras se construye el camino hacia un ecosistema híbrido más avanzado.
-
-🌐 Web oficial: https://cosmicdeck.algoritmox86.com/
-🔧 Video Sobre el Funcionamiento: https://youtu.be/Pj6zKplLFqY
-
----
-
-## 🎯 ¿Qué es Cosmic Deck HOY?
-
-✔️ Aplicación de escritorio para Windows  
-✔️ Sistema de macros y atajos personalizables  
-✔️ Compatible con Arduino Uno, Nano y Mega  
-✔️ Pensado para productividad real: programadores, editores, streamers y power users  
-
-> ⚠️ Esta versión es una **BETA COMMUNITY** enfocada en estabilidad, feedback y usabilidad.
-
----
-
-## 🔌 ¿Qué problema resuelve?
-
-El mercado actual de macro pads está polarizado:
-
-- **Ecosistemas cerrados** → software potente, hardware dependiente  
-- **Hardware libre** → funciona en cualquier PC, pero sin integración  
-
-Cosmic Deck nace como un **puente entre software inteligente y hardware flexible**, permitiendo crear flujos de trabajo rápidos, claros y reutilizables.
-
----
-
-## 🛠️ Community Edition (DIY)
-
-<!-- IMAGEN COMMUNITY / CONEXIONES -->
-<p align="center">
-  <img src="assets/arduino_firmware.gif" width="600">
+  <img src="assets/cosmic-deck-logo.svg" alt="Cosmic Deck Logo" width="110" />
 </p>
 
-La versión Community está pensada para makers, estudiantes y usuarios técnicos.
+<h1 align="center">Cosmic Deck</h1>
 
-### ✔️ Hardware compatible
-- Arduino Uno  
-- Arduino Nano  
-- Arduino Mega  
-
-### ✔️ Funciones incluidas
-- Perfiles configurables
-- Macros con múltiples acciones
-- Combinaciones de teclas
-- Ejecutar programas del sistema
-- Abrir URLs
-- Escribir texto automáticamente
-- Control multimedia
-- Delays entre acciones
-- Feedback visual en pantalla (mini-grid)
-
-💰 **Costo:** Gratis  
-📦 **Requisito:** Arduino + botones físicos  
-
----
-
-## 🖥️ Aplicación de Escritorio
-
-<!-- IMAGEN UI DE LA APP -->
 <p align="center">
-  <img src="assets/cosmic_deck.png" width="700">
+  <strong>Turn your Arduino into a 45-action macro pad for Windows — free, visual, and no coding required.</strong>
 </p>
 
-La aplicación Cosmic Deck permite:
-- Crear perfiles y espacios
-- Asignar acciones a cada botón
-- Visualizar el estado del macro pad
-- Flashear automáticamente el firmware al Arduino
-
----
-
-## 🔮 Visión del Proyecto
-
-<!-- IMAGEN / RENDER DEL PROTOTIPO PRO -->
 <p align="center">
-  <img src="assets/cosmic_pad.JPG" width="600">
+  🌐 <strong>English</strong> | <a href="README.es.md">Español</a>
 </p>
 
-Cosmic Deck evoluciona hacia un **Ecosistema Híbrido de Productividad**:
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-1.0.0-4D9FFF?style=flat-square" alt="Version 1.0.0" />
+  <img src="https://img.shields.io/badge/Edition-Community%20(Free)-22C55E?style=flat-square" alt="Community Edition" />
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20x64-0078D6?style=flat-square" alt="Windows 10/11 x64" />
+  <img src="https://img.shields.io/badge/Hardware-Arduino%20Uno%20%C2%B7%20Nano%20%C2%B7%20Mega-00979D?style=flat-square" alt="Arduino Compatible" />
+</p>
 
-- Hardware oficial **Cosmic Pad Pro** (RP2040)
-- Modo HID autónomo (funciona sin software)
-- Integraciones con software profesional (OBS, edición, desarrollo)
-- Sistema de módulos y expansión
-
-🎥 **Video: Visión del proyecto**  
-👉 https://youtu.be/4u1hUAh1izE
-
-> ⚠️ Estas funciones corresponden a versiones futuras y no son necesarias para usar la Community Edition hoy.
-
----
-
-## 🚀 Inicio rápido (Community)
-
-1. Descarga la aplicación Cosmic Deck (BETA)
-2. Conecta tu Arduino por USB
-3. Flashea el firmware desde la app
-4. Crea perfiles y asigna acciones
-5. Usa tu macro pad en minutos
-
-⏱️ Tiempo estimado: **10 minutos**
+<p align="center">
+  <a href="https://cosmicdeck.algoritmox86.com/">🌐 Official Website &amp; Download</a> ·
+  <a href="docs/getting-started.md">🚀 Getting Started</a> ·
+  <a href="docs/community-wiring.md">🔌 DIY Wiring Guide</a> ·
+  <a href="https://youtu.be/Pj6zKplLFqY">🎥 Demo Video</a> ·
+  <a href="https://t.me/+qKxLbYER3bM4YTJh">💬 Telegram</a>
+</p>
 
 ---
 
-## 📂 Contenido de este repositorio
+## 🎯 What is Cosmic Deck?
 
-Este repositorio **NO contiene código fuente**.
+**Cosmic Deck** is a desktop application for **Windows 10 and Windows 11 (64-bit)** that turns a standard **Arduino Uno, Nano, or Mega** into a full-featured productivity macro pad for developers, video editors, streamers, designers, and power users.
 
-Aquí encontrarás:
-- Documentación del proyecto
-- Guías de conexión para Community Edition
-- Esquemáticos DIY
-- Manuales de uso
-- Roadmap público
+Most macro pad solutions force you to pick one extreme:
+- **Closed ecosystems:** polished software, but locked into expensive proprietary hardware.
+- **Standalone DIY sketches:** affordable hardware, but no visual editor, profiles, macros, or smooth desktop workflow.
 
----
+**Cosmic Deck bridges both worlds:** a clean desktop app (English & Spanish) paired with affordable Arduino hardware you can build yourself with 9 push buttons.
 
-## 🔒 Sobre el código y el proyecto
-
-Cosmic Deck es un proyecto independiente desarrollado por una sola persona.
-
-- La **Community Edition es gratuita**
-- El software y firmware son propietarios
-- La documentación DIY es pública
-- El hardware Arduino sigue siendo completamente reutilizable
-
-Este enfoque permite mantener el proyecto sostenible y seguir mejorándolo.
+<p align="center">
+  <img src="assets/cosmic_deck.png" alt="Cosmic Deck v1.0 Main Interface" width="760" />
+</p>
 
 ---
 
-## 📈 Roadmap
+## ✨ What's Included in Cosmic Deck v1.0 (Community Edition)
 
-- [x] Diciembre 2025 — Beta Launch (Community Edition)
-- [ ] Q1 2026 — Hardware oficial Cosmic Pad Pro
-- [ ] Q2 2026 — Integraciones con software profesional
+**Free for personal and commercial use.**
+
+| Feature | Description |
+| --- | --- |
+| 🎮 **9 Buttons × 5 Layers (45 actions/profile)** | 3×3 physical button matrix with 5 PC-managed layers and circular `1 ↔ 5` navigation via `A0`/`A1` or software. |
+| ⌨️ **Visual Macro Editor & Native Recorder** | Step-by-step editor + live recorder for keyboard, text, and real delays; manual mouse steps (click, relative move, scroll wheel). |
+| 🛑 **Global Instant Cancel (`Esc`)** | Stop any running macro immediately with `Esc` (even when another app is focused) or the *Stop* button, leaving no stuck keys. |
+| ⚡ **Built-in Actions** | Keyboard shortcuts, text typing, media control (Play/Pause, Stop, Next/Prev track, Volume, Mute), launch apps/URLs, and screenshots. |
+| 🔄 **Built-in Firmware Flasher (No Arduino IDE)** | Flash the official firmware right from the app with explicit board & bootloader selection (compatible with CH340 clones). |
+| 🪟 **Floating Mini-Grid (PiP) & System Tray** | Keep a compact floating overlay showing your 9 buttons and active layer while the app runs in the system tray. |
+| 🎨 **Unlimited Profiles & Custom Icons** | Create, rename, and delete local JSON profiles with automatic backups, built-in icon library, and custom icons. |
+| 🌍 **Bilingual & Secure Updates** | Full **English and Spanish** UI; ECDSA-signed update checks that open the official download page manually (never downloads/runs installers silently). |
+
+> **Runtime note:** Cosmic Deck v1.0 requires the desktop application to remain open (or minimized to the system tray) to execute actions and manage layers.
 
 ---
 
-## 💬 Feedback
+## 🔌 Supported Hardware & Wiring
 
-Este proyecto está en BETA.  
-Tu feedback es clave para mejorar Cosmic Deck.
+### Hardware-Verified Boards (v1.0)
+- ✅ **Arduino Uno** (ATmega328P)
+- ✅ **Arduino Nano** (ATmega328P — *New Bootloader*)
+- ✅ **Arduino Mega 2560**
 
-- Issues de GitHub
-- Feedback desde la comunidad
-- Comunidad en Telegram [Haz Clic Aqui](https://t.me/+qKxLbYER3bM4YTJh)
+> *Note on Arduino Nano (Old Bootloader):* selectable in the built-in flasher, pending dedicated physical verification.
+
+### Pinout Overview (9-Button Matrix + Layer Navigation)
+- **3×3 Matrix:** Rows `D2`, `D3`, `D4` · Columns `D5`, `D6`, `D7`
+- **Layer Navigation (circular `1 ↔ 5`):** `A0` (Previous layer) · `A1` (Next layer)
+
+👉 See the full pinout tables and per-board diagrams in **[docs/community-wiring.md](docs/community-wiring.md)**.
+
+<p align="center">
+  <img src="assets/arduino_firmware.gif" alt="Built-in Firmware Flasher in Cosmic Deck" width="640" />
+</p>
 
 ---
 
-## 🛠️ Tecnologias y Recursos usados
-- PySide6 -> [Repositorio Oficial](https://github.com/qtproject/pyside-pyside-setup/tree/dev)
-- Phosphor Icons -> [Web Oficial](https://phosphoricons.com/)
+## 🚀 Quick Start (~10 Minutes)
 
-Creado con ❤️ por **José Sánchez** — México  
+1. **Download and install** Cosmic Deck v1.0 for Windows 10/11 x64 from **[cosmicdeck.algoritmox86.com](https://cosmicdeck.algoritmox86.com/)**.
+2. **Wire your buttons** following **[docs/community-wiring.md](docs/community-wiring.md)**.
+3. **Plug in your Arduino** via USB and select its COM port in the app.
+4. **Flash the firmware** directly inside Cosmic Deck (no Arduino IDE required).
+5. **Configure your profiles, icons, and macros** across all 5 layers.
+
+📖 Full step-by-step guide: **[docs/getting-started.md](docs/getting-started.md)**.
+
+### System Requirements
+- **Official v1.0 OS:** Windows 10 / Windows 11 (64-bit) — *Linux is experimental/preview; macOS is out of v1.0 scope*
+- **USB Port:** USB 2.0 or higher
+- **RAM:** 2 GB minimum (4 GB recommended)
+- **Simultaneous Devices:** 1 Arduino per session
+
+---
+
+## 🧭 Transparent Scope: Out of v1.0
+
+To keep v1.0 focused, stable, and predictable, the following are **not included in this release**:
+- Pro Edition / RP2040 hardware (**Cosmic Pad Pro**) and standalone HID mode without the desktop app
+- Rotary encoders
+- Third-party plugins / marketplace
+- System Command execution, Anti-AFK (Mouse Jiggler), and Pomodoro
+- Multiple simultaneous devices and cloud profile sync
+
+---
+
+## 🗺️ Future Roadmap (Post-v1.0)
+
+No fixed dates committed until real validation is complete:
+- [ ] **3D-printable enclosures (STL)** and assembly guides for 9-button cases (Nano / Uno / Mega)
+- [ ] **Windows Authenticode code signing**
+- [ ] **Formal Linux packaging** (currently experimental preview)
+- [ ] **Cosmic Pad Pro (RP2040) hardware research** with standalone HID mode & encoders ([vision video](https://youtu.be/4u1hUAh1izE))
+
+---
+
+## 📂 Repository Contents
+
+This repository is the **public documentation and community hub** for the Cosmic Deck ecosystem. **It does not contain the desktop application source code.**
+
+```text
+Cosmic-Deck-Ecosystem/
+├── README.md                     # Overview (English — default)
+├── README.es.md                  # Overview (Spanish)
+├── docs/
+│   ├── getting-started.md        # Installation & first steps (EN)
+│   ├── community-wiring.md       # DIY wiring guide & diagrams (EN)
+│   └── es/
+│       ├── getting-started.md    # Guía de inicio rápido (ES)
+│       └── community-wiring.md   # Guía de cableado DIY (ES)
+└── assets/                       # Logo, screenshots, GIFs & wiring diagrams
+```
+
+### License & Sustainability
+Cosmic Deck is an independent project created by **José Sánchez**.
+- **Community Edition is free** for both personal and commercial use under the included EULA.
+- The desktop application and compiled firmware binaries are proprietary (no redistribution or reverse engineering).
+- All DIY documentation in this repository is public, and your Arduino hardware remains 100% yours and reusable.
+
+If you find Cosmic Deck useful and want to support ongoing development (and upcoming 3D cases / releases):
+- ☕ **[Support on Ko-fi](https://ko-fi.com/josesanchezhuman)**
+
+---
+
+## 💬 Support, Community & Bug Reports
+
+- 🐛 **Report a bug or request a feature:** open an [Issue in this repository](https://github.com/Human-Technology/Cosmic-Deck-Ecosystem/issues)
+- 💬 **Telegram Community:** [Join the group](https://t.me/+qKxLbYER3bM4YTJh)
+- 📧 **Email Support:** soporte@cosmic-deck.com
+- 🌐 **Official Website:** https://cosmicdeck.algoritmox86.com/
+
+---
+
+## 🛠️ Technologies & Credits
+
+- **[PySide6 (Qt for Python)](https://www.qt.io/qt-for-python)** — Desktop GUI framework
+- **[Phosphor Icons](https://phosphoricons.com/)** — Icon library
+- **[Arduino CLI](https://arduino.github.io/arduino-cli/)** — AVR board firmware uploader
+
+<p align="center">
+  Created by <strong>José Sánchez (Human Technology)</strong> — Mexico
+</p>
