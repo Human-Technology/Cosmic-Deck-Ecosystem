@@ -156,7 +156,7 @@ If you find Cosmic Deck useful and want to support ongoing development (and upco
 
 - 🐛 **Report a bug or request a feature:** open an [Issue in this repository](https://github.com/Human-Technology/Cosmic-Deck-Ecosystem/issues)
 - 💬 **Telegram Community:** [Join the group](https://t.me/+qKxLbYER3bM4YTJh)
-- 📧 **Email Support:** soporte@cosmic-deck.com
+- 📧 **Email Support:** contactojosesanchezdev@gmail.com
 - 🌐 **Official Website:** https://cosmicdeck.algoritmox86.com/
 
 ---
