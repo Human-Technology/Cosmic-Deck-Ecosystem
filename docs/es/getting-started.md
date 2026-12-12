@@ -140,7 +140,7 @@ Al elegir **Macro → Configurar macro...** puedes:
 - 🔌 **Diagramas y pines DIY:** [docs/es/community-wiring.md](community-wiring.md)
 - 🐛 **Reportar bugs o sugerencias:** [GitHub Issues](https://github.com/Human-Technology/Cosmic-Deck-Ecosystem/issues)
 - 💬 **Comunidad Telegram:** [Unirse al grupo](https://t.me/+qKxLbYER3bM4YTJh)
-- 📧 **Soporte:** soporte@cosmic-deck.com
+- 📧 **Soporte:** contactojosesanchezdev@gmail.com
 - 🌐 **Web oficial:** https://cosmicdeck.algoritmox86.com/
 
 Creado por **José Sánchez (Human Technology)** — México
