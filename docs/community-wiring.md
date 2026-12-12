@@ -1,160 +1,123 @@
-# 🌌 Cosmic Deck — Community Edition  
-## Arduino Wiring & Button Connections
-
-Esta guía explica cómo conectar los botones a tu Arduino para usar **Cosmic Deck Community Edition**.
-
-La Community Edition convierte un **Arduino común** en un macro pad funcional con múltiples espacios de trabajo, ideal para productividad, automatización y atajos personalizados.
-
-🔧 Video Sobre el Funcionamiento: https://youtu.be/Pj6zKplLFqY
-
----
-
-## 🔧 Hardware requerido
-
-- Arduino **Uno**, **Nano** o **Mega**
-- **11 botones momentáneos** (push buttons)
-- Cables Dupont
-- (Opcional) Protoboard o PCB DIY
-
-> ⚠️ **Importante:**  
-> El mismo esquema de pines se utiliza para **todos los Arduinos mencionados**.
-
----
-
-## 🧠 Distribución lógica de botones
-
-Cosmic Deck Community utiliza un total de **11 botones físicos**, organizados en dos grupos:
-
----
-
-### 🔲 Matriz principal (9 botones)
-
-- Disposición **3 × 3**
-- Cada botón es **totalmente programable**
-- Ejecutan las acciones asignadas en el **espacio activo**
-
-Estos botones representan el núcleo del flujo de trabajo y permiten ejecutar:
-- Macros
-- Atajos de teclado
-- Acciones del sistema
-- Texto, multimedia y combinaciones
-
----
-
-### ⬅️➡️ Botones auxiliares (2 botones inferiores)
-
-Los dos botones ubicados en la parte inferior permiten **navegar entre espacios**, reutilizando los mismos 9 botones principales.
-
-| Botón | Función |
-|------|--------|
-| Auxiliar izquierdo | Cambiar al espacio anterior |
-| Auxiliar derecho   | Cambiar al siguiente espacio |
-
----
-
-## 📌 Asignación de pines (válida para todos los Arduinos)
-
----
-
-### 🔲 Matriz principal (9 botones)
-
-> ⚠️ **Importante:**  
-> **Revisar diagrama de conexiones**.
----
-
-### ⬅️➡️ Botones auxiliares
-
-| Función | Pin Arduino |
-|-------|-------------|
-| Espacio anterior | A0 |
-| Espacio siguiente | A4 |
-
-> 💡 Los pines **A0 y A1** se usan como **entradas digitales**.
-
----
-
-## 🔌 Conexión eléctrica
-
-- Cada botón se conecta entre:
-  - Un **pin del Arduino**
-  - **GND**
-- Se utilizan las **resistencias pull-up internas**
-- No se requieren resistencias externas
-- **No conectes ningún botón a 5V**
-
-📌 Todos los botones deben compartir **GND común**.
-
----
-
-## 🖼️ Diagrama de conexión — Arduino Uno
-
-<p align="center">
-  <img src="../assets/uno.png" width="650">
+<p align="right">
+  🌐 <strong>English</strong> | <a href="es/community-wiring.md">Español</a> · <a href="../README.md">← Back to README</a>
 </p>
 
-> Este mismo esquema aplica para **Arduino Nano y Arduino Mega**, respetando el mismo número de pin.
+# 🔌 DIY Wiring Guide — Cosmic Deck v1.0 (Community Edition)
 
-## 🖼️ Diagrama de conexión — Arduino Nano
+This guide explains exactly how to wire your buttons to an **Arduino Uno, Nano, or Mega 2560** for **Cosmic Deck v1.0**.
 
+> **The exact same pinout works across Arduino Uno, Nano, and Mega 2560** (all 5V logic).
+
+🎥 **Demo video:** https://youtu.be/Pj6zKplLFqY  
+📖 **Next step after wiring:** [Getting Started Guide (`getting-started.md`)](getting-started.md)
+
+---
+
+## 🧰 Bill of Materials
+
+- 1 **Arduino Uno**, **Arduino Nano** *(New Bootloader verified in hardware)*, or **Arduino Mega 2560**
+- **11 momentary push buttons** (tactile or mechanical switches):
+  - **9 buttons** for the `3 × 3` main matrix
+  - **2 auxiliary buttons** to navigate across the 5 layers (`Previous layer` / `Next layer`)
+- Jumper wires / breadboard / DIY PCB
+- Data-capable USB cable (avoid charge-only cables)
+- *(Optional)* **9 × 1N4148 diodes** if you want anti-ghosting for simultaneous multi-key presses (not required for normal single-button presses)
+
+> **No external resistors needed:** the firmware enables internal `INPUT_PULLUP` resistors on the Arduino. **Never connect any button to `5V`.**
+
+---
+
+## 📌 Official Pinout (Community Firmware v1.0)
+
+### 1. Main `3 × 3` Matrix (9 Programmable Buttons)
+
+The 9 main buttons do **NOT** connect to `GND`: each button bridges its **Row pin** (`OUTPUT`) and its **Column pin** (`INPUT_PULLUP`).
+
+| Group | Arduino Pins |
+| --- | --- |
+| **Rows** | Row 1 → **`D2`** · Row 2 → **`D3`** · Row 3 → **`D4`** |
+| **Columns** | Col 1 → **`D5`** · Col 2 → **`D6`** · Col 3 → **`D7`** |
+
+#### Exact Button ↔ Pin Mapping
+
+| Button in App | Row Pin | Column Pin |
+| --- | --- | --- |
+| **Button 1** (top-left) | `D2` | `D5` |
+| **Button 2** (top-center) | `D2` | `D6` |
+| **Button 3** (top-right) | `D2` | `D7` |
+| **Button 4** (middle-left) | `D3` | `D5` |
+| **Button 5** (center) | `D3` | `D6` |
+| **Button 6** (middle-right) | `D3` | `D7` |
+| **Button 7** (bottom-left) | `D4` | `D5` |
+| **Button 8** (bottom-center) | `D4` | `D6` |
+| **Button 9** (bottom-right) | `D4` | `D7` |
+
+---
+
+### 2. Layer Navigation Buttons (2 Auxiliary Buttons)
+
+The 2 auxiliary buttons **DO** connect directly between their pin and **`GND`** (digital input using internal `INPUT_PULLUP`).
+
+| Function | Arduino Pin | Wiring |
+| --- | --- | --- |
+| **Previous layer** (circular loop `1 → 5`) | **`A0`** | Between `A0` and **`GND`** |
+| **Next layer** (circular loop `5 → 1`) | **`A1`** | Between `A1` and **`GND`** |
+
+> 💡 Pins `A0` and `A1` are used as **digital inputs**. Both auxiliary buttons share the board's common **`GND`**.
+
+---
+
+## 🖼️ Per-Board Wiring Diagrams
+
+> ⚠️ **Electrical safety:** always disconnect the Arduino from USB before making or changing any wiring.
+
+### Arduino Uno
 <p align="center">
-  <img src="../assets/nano.png" width="650">
+  <img src="../assets/uno.png" alt="Arduino Uno Wiring Diagram — Cosmic Deck v1.0" width="680" />
 </p>
 
-## 🖼️ Diagrama de conexión — Arduino Mega
-
+### Arduino Nano
 <p align="center">
-  <img src="../assets/mega.png" width="650">
+  <img src="../assets/nano.png" alt="Arduino Nano Wiring Diagram — Cosmic Deck v1.0" width="680" />
+</p>
+
+### Arduino Mega 2560
+<p align="center">
+  <img src="../assets/mega.png" alt="Arduino Mega 2560 Wiring Diagram — Cosmic Deck v1.0" width="680" />
 </p>
 
 ---
 
-## 🚀 Flujo de uso esperado
+## ✅ Expected Behavior
 
-1. Presiona uno de los **9 botones principales**  
-   → Se ejecuta la acción asignada en el espacio actual  
+With 5 layers managed by Cosmic Deck on your PC, your 9 physical buttons unlock **45 actions per profile**:
 
-2. Presiona el botón **auxiliar izquierdo**  
-   → Cambia al espacio anterior  
+1. **Press any of the 9 matrix buttons (`D2–D4 × D5–D7`):** triggers the action assigned to that slot on the active layer.
+2. **Press `A0`:** switches to the previous layer (circular loop `1 → 5`).
+3. **Press `A1`:** switches to the next layer (circular loop `5 → 1`).
 
-3. Presiona el botón **auxiliar derecho**  
-   → Cambia al siguiente espacio  
-
-La aplicación muestra visualmente el espacio activo.
+Both the main window and the floating **Mini-Grid (PiP)** always show the active layer.
 
 ---
 
-## 🛠️ Solución de problemas
+## 🛠️ Wiring Troubleshooting
 
-**❌ Un botón no responde**
-- Revisa el cableado
-- Verifica el pin correcto
-- Asegúrate de que comparte GND
-
-**❌ El botón se activa solo**
-- Revisa soldaduras
-- Evita cables largos o sueltos
-
-**❌ Arduino no detectado**
-- Revisa el puerto COM
-- Verifica Tener Drivers Adecuados Instalados del modelo de tu placa
-- Desconecta y vuelve a conectar
-- Reinicia la aplicación
-
----
-
-## ✅ Siguiente paso
-
-Una vez completadas las conexiones:
-
-1. Abre **Cosmic Deck App**
-2. Conecta tu Arduino por USB
-3. Flashea el firmware desde la aplicación
-4. Crea perfiles y asigna acciones
-5. Empieza a usar tu macro pad
-
-⏱️ Tiempo estimado: **10 minutos**
+- **A matrix button does not respond:**
+  - Double-check that its two terminals go to the **Row (`D2/D3/D4`) and Column (`D5/D6/D7`)** pins (and **not** to `GND`).
+  - On 4-pin tactile switches, connect two diagonally opposite pins to ensure they close when pressed.
+- **`A0` / `A1` do not switch layers:**
+  - Verify they are wired between `A0`/`A1` and **`GND`** (never `5V`).
+  - Ensure Cosmic Deck is connected to the COM port and no other program (like Arduino IDE Serial Monitor) is holding the port open.
+- **Wrong button triggers:**
+  - Check that rows and columns are not swapped (`D2–D4` are rows, `D5–D7` are columns).
+- **Phantom presses or bouncing:**
+  - Inspect solder joints and avoid loose or overly long jumper wires; the firmware already applies a `50 ms` debounce.
+- **Windows does not show a COM port:**
+  - Confirm you are using a data USB cable.
+  - For clone boards using a **CH340** USB-to-serial chip, install the Windows CH340 driver and reconnect.
 
 ---
 
-Cosmic Deck Community Edition —  
-**De hardware simple a productividad real.**
+## 🚀 Next Step
+
+Once your hardware is wired, continue to **[docs/getting-started.md](getting-started.md)** to install Cosmic Deck v1.0, flash the firmware in one click, and create your first profiles and macros.
