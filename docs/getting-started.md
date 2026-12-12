@@ -1,180 +1,146 @@
-# 🚀 Getting Started — Cosmic Deck (Community Edition)
-
-Bienvenido a **Cosmic Deck Community Edition**.
-
-En esta guía aprenderás a:
-- Conectar tu Arduino
-- Flashear el firmware
-- Crear tu primer botón funcional
-
-⏱️ Tiempo estimado: **5–10 minutos**
-
----
-
-## 🧩 Requisitos
-
-Antes de comenzar, asegúrate de tener:
-
-- Arduino **Uno, Nano o Mega**
-- Botones conectados (ver [`community-wiring.md`](https://github.com/Human-Technology/Cosmic-Deck-Ecosystem/blob/main/docs/community-wiring.md))
-- Cosmic Deck App (Community Edition)
-- Windows 10 / 11
-
----
-
-## 🖥️ Paso 1 — Abre Cosmic Deck
-
-Al iniciar la aplicación verás la interfaz principal:
-
-<p align="center">
-  <img src="/assets/cosmic_deck.png" width="750">
+<p align="right">
+  🌐 <strong>English</strong> | <a href="es/getting-started.md">Español</a> · <a href="../README.md">← Back to README</a>
 </p>
 
-### Elementos principales:
-- **Selector de perfil** (arriba a la izquierda)
-- **Estado de conexión** (Disconnected / Connected)
-- **Grid de botones** (9 botones por espacio)
-- **Panel de edición** (lado derecho)
+# 🚀 Getting Started — Cosmic Deck v1.0 (Community Edition)
+
+Welcome to **Cosmic Deck v1.0**. In under 10 minutes you will have your Arduino running as a 45-action macro pad on Windows.
 
 ---
 
-## 🔌 Paso 2 — Conecta tu Arduino
+## 🧩 Prerequisites
+
+- **PC:** Windows 10 or Windows 11 (64-bit) with an available USB port
+- **Hardware:** **Arduino Uno**, **Arduino Nano** *(New Bootloader verified)*, or **Arduino Mega 2560** wired according to **[docs/community-wiring.md](community-wiring.md)**
+- **Installer:** download **Cosmic Deck v1.0** from **[cosmicdeck.algoritmox86.com](https://cosmicdeck.algoritmox86.com/)**
+
+> **Important:** close Arduino IDE's Serial Monitor (or any other app using the COM port) before connecting your board in Cosmic Deck.
+
+---
+
+## 🖥️ Step 1 — Install & Launch Cosmic Deck
+
+Run `CosmicDeck-1.0.0-setup.exe`. No Python, Arduino IDE, or administrator privileges are required (installs per user).
+
+When the app opens, you will see the main window:
+
 <p align="center">
-  <img src="/assets/arduino_firmware.gif" width="750">
+  <img src="../assets/cosmic_deck.png" alt="Cosmic Deck v1.0 Main Interface" width="750" />
 </p>
 
-1. Conecta tu Arduino al PC por USB
-2. Selecciona el **puerto COM** en la parte superior
-3. Presiona **Connect**
-
-Cuando el Arduino se conecta:
-- El firmware se flashea automáticamente
-- El estado cambia a **Connected**
-- El grid queda habilitado
-
-> ⚠️ Si es la primera vez, el proceso puede tardar unos segundos.
+### Main Areas
+- **Top bar:** profile selector, `Community Edition` badge, connection status, COM port selector, refresh ports button, **Connect** button, and **Mini-Grid (PiP)** toggle.
+- **Center grid (`3 × 3`):** your 9 physical buttons and the **5 spaces (layers)** underneath.
+- **Right panel:** editor for the selected button (name, icon, and action).
 
 ---
 
-## 🎛️ Paso 3 — Entiende los Espacios
-
-Cosmic Deck Community incluye **3 espacios por perfil**.
-
-- Cada espacio reutiliza los mismos 9 botones
-- Los botones físicos inferiores permiten cambiar de espacio
-- El espacio activo se resalta en azul
-- Puedes renombrar cada espacion dando clic derecho
+## 🔌 Step 2 — Connect Your Arduino & Flash the Firmware
 
 <p align="center">
-  <img src="/assets/cosmic_deck_space_2.gif" width="750">
+  <img src="../assets/arduino_firmware.gif" alt="Built-in Firmware Flasher in Cosmic Deck" width="750" />
+</p>
+
+1. Connect your Arduino via USB.
+2. If the port is not listed, click **Refresh Ports** and pick your `COM` port.
+3. Click **Connect**.
+4. **First-time setup (board without Cosmic Deck firmware):**
+   - Cosmic Deck will detect that the board does not have the firmware yet and ask you to **explicitly select your board and bootloader** (Uno, Nano New Bootloader, Nano Old Bootloader, or Mega 2560) and **confirm before flashing**.
+   - Canceling writes nothing to the board.
+   - Confirming automatically uploads the built-in firmware (no Arduino IDE needed) and completes the connection.
+5. Once the status indicator turns **Connected** (green), your macro pad is ready.
+
+> 💡 **Tip for Arduino Nano / CH340 clones:** the CH340 USB chip cannot report which bootloader is installed. Most modern Nanos use **New Bootloader**; if upload fails, try **Old Bootloader**.
+
+---
+
+## 🎛️ Step 3 — Use All 5 Spaces (45 Actions per Profile)
+
+Cosmic Deck v1.0 provides **5 spaces (layers) per profile**, turning your 9 physical buttons into **45 unique slots**:
+
+- Click **Space 1 .. 5** (or press physical buttons **`A0` / `A1`**) to cycle layers in a **circular loop (`1 ↔ 5`)**.
+- **Right-click** any space label to rename it (e.g., *Media*, *Apps*, *Editing*, *Chat*, *Shortcuts*).
+- You can also assign the **Switch Layer** action (`Go to layer`, `Next layer`, or `Previous layer`) to any button.
+
+<p align="center">
+  <img src="../assets/cosmic_deck_space_2.gif" alt="Switching Spaces in Cosmic Deck" width="750" />
 </p>
 
 ---
 
-## 🟦 Paso 4 — Configura un perfil
+## 📁 Step 4 — Manage Profiles (Unlimited)
 
-1. Los perfiles se Listan del Lado izquierdo superior.
-2. Siempre existira el de por default.
-3. Al dar clic derecho podras crear un nuevo perfil
-4. En la version community puedes crear tres perfiles (Incluyendo el Default).
-5. Puedes Renombrar cada perfil.
+Create **as many profiles as you need** for different workflows (*OBS*, *Blender*, *VS Code*, *Office*):
 
-   
+1. **Right-click** the profile selector (top-left).
+2. Choose **Create New Profile...**, **Rename Current Profile...**, or **Delete Current Profile...** *(the `default` profile is always kept as a fallback)*.
+3. Each profile automatically saves all 45 buttons, space names, and icons locally (`%LOCALAPPDATA%\CosmicDeck`).
+
 <p align="center">
-  <img src="/assets/cosmic_deck_profiles.gif" width="750">
+  <img src="../assets/cosmic_deck_profiles.gif" alt="Profile Management in Cosmic Deck" width="750" />
 </p>
 
 ---
 
-## 🟦 Paso 5 — Configura tu primer botón
+## ⚙️ Step 5 — Configure Buttons, Icons & Macros
 
-1. Haz clic en uno de los botones del grid
-2. Se abrirá el panel **Editing Button**
+1. Click any button on the grid to open the **Edit Button** panel *(clicking a button in the UI only selects it for editing — it never executes its action)*.
+2. Enable **Activate button**, set a name, and optionally pick an icon via **Select icon...** (built-in library or custom image).
+3. Choose an **Action Type**:
+   - **Keystroke / Shortcut** (`Ctrl+C`, `Win+Shift+S`, function keys, etc.)
+   - **Write Text** (templates, snippets, chat messages)
+   - **Media Control** (`Play / Pause`, `Stop`, `Next Track`, `Previous Track`, `Volume Up/Down`, `Mute`)
+   - **Take Screenshot**
+   - **Run Program** / **Open URL**
+   - **Switch Layer** (`Go to layer`, `Next layer`, `Previous layer`)
+   - **Macro (action sequence)**
 
-### ✏️ Apariencia
-- Cambia el **nombre del botón**
-- Asigna un **icono** (opcional)
-
-### ⚙️ Acción
-Selecciona el **Action Type** que deseas:
-- Keyboard Shortcut
-- Open Program
-- Open URL
-- Write Text
-- Multimedia
-- Command
-
-> Al seleccionar una acción, aparecerán las opciones correspondientes.
-
-   
 <p align="center">
-  <img src="/assets/cosmic_deck_button.gif" width="750">
+  <img src="../assets/cosmic_deck_button.gif" alt="Button Configuration in Cosmic Deck" width="750" />
 </p>
 
----
-
-## ▶️ Paso 6 — Prueba el botón
-
-1. La configuracion se Guarda Automaticamente
-2. Presiona el botón físico conectado al Arduino
-3. La acción se ejecutará inmediatamente
-   
----
-
-## 🔁 Paso 7 — Cambia de espacio
-
-Usa los botones auxiliares físicos:
-
-- ⬅️ Botón izquierdo → Espacio anterior
-- ➡️ Botón derecho → Espacio siguiente
-
-Cada espacio puede tener acciones completamente diferentes.
+### ⌨️ Macro Editor & Recorder
+Selecting **Macro → Configure macro...** lets you:
+- **Record live** keyboard shortcuts, text, and real delays (press **`Esc`** to stop recording; `Esc` is never saved as a step).
+- **Add manual steps**, including **mouse clicks, relative movement, and scroll wheel** *(mouse actions are added manually to keep macros clean and predictable)*.
+- **Stop a running macro instantly:** press physical **`Esc`** from any focused application or click **Stop macro (Esc)** in the bottom status bar.
 
 ---
 
-## 🛠️ Consejos rápidos
+## 🪟 Step 6 — Floating Mini-Grid (PiP) & System Tray
 
-- Empieza con acciones simples (abrir apps, texto)
-- Usa nombres claros en los botones
-- Organiza un espacio por tarea (trabajo, edición, sistema)
+- Enable the **Mini-Grid (PiP)** toggle in the top-right bar.
+- Closing the main window with `X` keeps **Cosmic Deck running in the system tray** and shows the compact floating Mini-Grid with your 9 buttons and active layer `1..5` (drag it to any corner).
+- Click the **Cosmic Deck** tray icon to show or hide the main window.
+- To exit completely, **right-click the tray icon → Quit**.
 
----
-
-## 🧪 Solución de problemas
-
-**❌ No conecta**
-- Verifica el puerto COM
-- Desconecta y vuelve a conectar el Arduino
-
-**❌ El botón no responde**
-- Revisa el cableado
-- Verifica el pin correcto
-- Asegúrate de estar en el espacio correcto
-
-**❌ Acción incorrecta**
-- Revisa la configuración del botón
-- Confirma que esté marcado como **Active**
+> **Remember:** the desktop app must remain open (or running in the system tray) for your Arduino to trigger actions.
 
 ---
 
-## 🚀 ¿Qué sigue?
+## 🧪 Troubleshooting
 
-Una vez que domines lo básico, puedes:
-- Crear macros complejas
-- Usar múltiples perfiles
-- Optimizar tu flujo de trabajo
+- **No COM port appears or connection fails:**
+  - Check that your USB cable carries data and that drivers (e.g., **CH340** for clones) are installed.
+  - Close Arduino IDE or other tools that might hold the serial port.
+- **Physical button does nothing:**
+  - Make sure **Activate button** is checked and you are on the expected layer.
+  - Review the `D2–D4 × D5–D7` matrix and `A0`/`A1` wiring in **[docs/community-wiring.md](community-wiring.md)**.
+- **Need to abort a long macro immediately:**
+  - Press physical **`Esc`** on your keyboard (works globally even if another app is focused).
+- **Firmware upload fails on an Arduino Nano:**
+  - Switch between **Nano (New Bootloader)** and **Nano (Old Bootloader)** in the flash target dialog and retry.
+- **Updates:**
+  - Cosmic Deck verifies update metadata using ECDSA signatures and notifies you when a valid update is available; clicking confirm opens the official download page in your browser (it never downloads or runs installers automatically).
 
-Consulta:
-- [`community-wiring.md`](https://github.com/Human-Technology/Cosmic-Deck-Ecosystem/blob/main/docs/community-wiring.md)
-- [Tutorial completo](https://...)
 ---
 
-## ❤️ Bienvenido a Cosmic Deck
+## 💬 Help & Community
 
-Cosmic Deck Community está diseñado para:
-- Reutilizar hardware
-- Aprender
-- Crear herramientas reales de productividad
+- 🔌 **DIY Pinout & Wiring:** [docs/community-wiring.md](community-wiring.md)
+- 🐛 **Report Bugs / Feature Requests:** [GitHub Issues](https://github.com/Human-Technology/Cosmic-Deck-Ecosystem/issues)
+- 💬 **Telegram Community:** [Join the group](https://t.me/+qKxLbYER3bM4YTJh)
+- 📧 **Email Support:** contactojosesanchezdev@gmail.com
+- 🌐 **Official Website:** https://cosmicdeck.algoritmox86.com/
 
-Gracias por ser parte de la beta 🚀  
-Creado por **José Sánchez**
+Created by **José Sánchez (Human Technology)** — Mexico
